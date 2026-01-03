@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Path | Graduate Launchpad</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- User Profile Dropdown -->
+    <div id="userDropdown" class="user-dropdown"></div>
+
+    <!-- Fixed Navigation -->
+    <nav class="fixed-nav px-8 py-4 md:px-16">
+        <div class="flex justify-between items-center">
+            <div class="text-2xl font-bold tracking-tighter flex items-center gap-2 text-indigo-dark">
+                <div class="w-6 h-6 bg-indigo-main rounded-full"></div>
+                GradTrack
+            </div>
+
+            <!-- Desktop Navigation -->
+            <div
+                class="hidden md:flex space-x-12 items-center text-sm font-semibold uppercase tracking-widest text-indigo-dark">
+                <a href="#" onclick="showPage('home-page')" class="hover:text-indigo-main transition">Home</a>
+                <a href="#" onclick="showPage('home-page')" class="hover:text-indigo-main transition">How It Works</a>
+                <a href="#" onclick="showPage('graduate-skill-roadmap-page')"
+                    class="hover:text-indigo-main transition">Skill Roadmap</a>
+                <a href="#" onclick="showPage('graduate-jobs-page')" class="hover:text-indigo-main transition">Jobs</a>
+                <a href="#" onclick="showPage('graduate-career-guidance-page')"
+                    class="hover:text-indigo-main transition">Career Guidance</a>
+
+                <!-- Login Button / Account Icon -->
+                <div id="loginButtonContainer" class="hidden">
+                    <button onclick="showPage('login-page')"
+                        class="bg-indigo-main text-white px-8 py-2 rounded-full hover:shadow-lg transition">Log
+                        In</button>
+                </div>
+                <div id="accountIconContainer" class="hidden">
+                    <div class="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-main font-bold cursor-pointer user-avatar"
+                        onclick="toggleUserDropdown()" id="mainUserAvatar">JD</div>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuButton" class="md:hidden text-indigo-dark">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobileMenu" class="mobile-menu">
+            <div class="flex flex-col space-y-4">
+                <a href="#" onclick="showPage('home-page'); toggleMobileMenu()"
+                    class="hover:text-indigo-main transition py-2">Home</a>
+                <a href="#" onclick="showPage('home-page'); toggleMobileMenu()"
+                    class="hover:text-indigo-main transition py-2">How It Works</a>
+                <a href="#" onclick="showPage('graduate-skill-roadmap-page'); toggleMobileMenu()"
+                    class="hover:text-indigo-main transition py-2">Skill Roadmap</a>
+                <a href="#" onclick="showPage('graduate-jobs-page'); toggleMobileMenu()"
+                    class="hover:text-indigo-main transition py-2">Jobs</a>
+                <a href="#" onclick="showPage('graduate-career-guidance-page'); toggleMobileMenu()"
+                    class="hover:text-indigo-main transition py-2">Career Guidance</a>
+                <a href="#" onclick="showPage('home-page'); toggleMobileMenu()"
+                    class="hover:text-indigo-main transition py-2">About</a>
+
+                <!-- Mobile Login/Account -->
+                <div id="mobileLoginButtonContainer" class="pt-4 border-t">
+                    <button onclick="showPage('login-page'); toggleMobileMenu()"
+                        class="w-full bg-indigo-main text-white px-8 py-2 rounded-full hover:shadow-lg transition">Log
+                        In</button>
+                </div>
+                <div id="mobileAccountContainer" class="pt-4 border-t hidden">
+                    <div class="flex items-center gap-3">
+                        <!-- <div
+                            class="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-main font-bold">
+                            JD</div> -->
+                        <!-- In your navigation, change this line: -->
+                        <div class="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-main font-bold cursor-pointer user-avatar"
+                            onclick="toggleUserDropdown()" id="mainUserAvatar">JD</div>
+                        <div>
+                            <p class="font-medium">John Doe</p>
+                            <p class="text-sm text-gray-500">Graduate</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 space-y-2">
+                        <a href="#" onclick="showPage('graduate-dashboard'); toggleMobileMenu()"
+                            class="block py-2 hover:text-indigo-main">Dashboard</a>
+                        <a href="#" onclick="showPage('graduate-profile-page'); toggleMobileMenu()"
+                            class="block py-2 hover:text-indigo-main">Profile</a>
+                        <a href="#" onclick="logout(); toggleMobileMenu()"
+                            class="block py-2 hover:text-indigo-main">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home/Landing Page -->
+    <div id="home-page" class="page active">
+        <!-- Hero Section -->
+        <section class="px-8 md:px-16 pt-12 pb-24 grid md:grid-cols-12 gap-12 items-center relative overflow-hidden">
+            <div class="blob-shape w-96 h-96 absolute -top-20 -left-20 opacity-30 animate-pulse"></div>
+
+            <div class="md:col-span-7 relative z-10">
+                <span class="text-indigo-main/60 font-bold uppercase tracking-[0.3em] text-xs mb-6 block">Empowering
+                    Fresh Talent</span>
+                <h1 class="text-6xl md:text-8xl font-bold leading-[0.95] serif text-gray-900 mb-8">
+                    Not Just Jobs.. <br> <span class="italic text-indigo-main"> A Clear Career Path.</span>
+                </h1>
+                <p class="text-lg text-gray-600 max-w-md mb-10 leading-relaxed">
+From skills to hiring, we guide fresh graduates step by step toward their first professional opportunity.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6">
+                    <button onclick="showPage('register-page', 'graduate')"
+                        class="bg-indigo-main text-white px-10 py-5 rounded-full font-bold text-lg hover:brightness-110 transition shadow-xl shadow-indigo-main/20">
+                        Join as Graduate
+                    </button>
+                    <div class="flex items-center gap-3">
+                        <button onclick="showPage('register-page', 'company')"
+                            class="bg-gray-900 text-white px-10 py-5 rounded-full font-bold text-lg hover:brightness-110 transition shadow-xl shadow-gray-900/20">
+                            Join as Company
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-5 relative">
+                <div
+                    class="relative z-10 rounded-[2.5rem] overflow-hidden shadow-2xl transform md:rotate-2 hover:rotate-0 transition duration-700 border-[12px] border-white">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=800"
+                        alt="Graduates collaborating">
+                </div>
+                <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-indigo-soft rounded-full -z-10"></div>
+            </div>
+        </section>
+
+        <!-- Search Section -->
+        <section class="px-8 md:px-16 py-12">
+            <div class="bg-gray-900 rounded-[3.5rem] p-12 md:p-20 text-white relative overflow-hidden shadow-2xl">
+                <div class="relative z-10 flex flex-col lg:flex-row justify-between items-center gap-8">
+                    <div class="text-center lg:text-left">
+                        <h2 class="text-4xl serif italic mb-2">Find your niche.</h2>
+                        <p class="text-gray-300 opacity-80">Search by skill, industry, or "no-experience" roles.</p>
+                    </div>
+
+                    <div
+                        class="w-full lg:w-auto flex bg-white/10 backdrop-blur-xl rounded-full p-2 border border-white/10">
+                        <input type="text" placeholder="Product Designer..."
+                            class="bg-transparent px-8 py-3 outline-none text-white w-full md:w-64 placeholder:text-white/40">
+                        <button onclick="showPage('login-page')"
+                            class="bg-indigo-main text-white px-10 py-3 rounded-full font-bold hover:bg-white hover:text-indigo-dark transition">
+                            Search
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="py-24 px-8 md:px-20 bg-[#F5F7FA]">
+            <div class="max-w-6xl mx-auto">
+                <div class="mb-16">
+                    <h2 class="text-indigo-main font-bold uppercase tracking-widest text-sm mb-3">Why GradTrack</h2>
+                    <p class="text-4xl md:text-5xl font-extrabold text-[#2E2E2E]">The new standard for <br> graduate
+                        hiring.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div
+                        class="bg-white p-10 rounded-[2.5rem] shadow-sm border border-gray-100 hover:border-blue-200 transition-all group">
+                        <div
+                            class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center text-2xl mb-8 group-hover:scale-110 transition-transform">
+                            🌱</div>
+                        <h3 class="text-2xl font-bold mb-4 text-[#2E2E2E]">No Experience Required</h3>
+                        <p class="text-gray-500 leading-relaxed">We partner with companies that prioritize raw potential
+                            over work history.</p>
+                    </div>
+                    <div
+                        class="bg-white p-10 rounded-[2.5rem] shadow-sm border border-gray-100 hover:border-blue-200 transition-all group">
+                        <div
+                            class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center text-2xl mb-8 group-hover:scale-110 transition-transform">
+                            🎯</div>
+                        <h3 class="text-2xl font-bold mb-4 text-[#2E2E2E]">Skill-Based Hiring</h3>
+                        <p class="text-gray-500 leading-relaxed">Showcase your projects and technical skills to get
+                            noticed by top teams.</p>
+                    </div>
+                    <div
+                        class="bg-white p-10 rounded-[2.5rem] shadow-sm border border-gray-100 hover:border-blue-200 transition-all group">
+                        <div
+                            class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center text-2xl mb-8 group-hover:scale-110 transition-transform">
+                            🎓</div>
+                        <h3 class="text-2xl font-bold mb-4 text-[#2E2E2E]">Built for Graduates</h3>
+                        <p class="text-gray-500 leading-relaxed">Designed specifically for the transition from
+                            university to professional world.</p>
+                    </div>
+                    <div
+                        class="bg-white p-10 rounded-[2.5rem] shadow-sm border border-gray-100 hover:border-blue-200 transition-all group">
+                        <div
+                            class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center text-2xl mb-8 group-hover:scale-110 transition-transform">
+                            🗺️</div>
+                        <h3 class="text-2xl font-bold mb-4 text-[#2E2E2E]">Clear Career Paths</h3>
+                        <p class="text-gray-500 leading-relaxed">Partners commit to providing 24-month growth roadmaps
+                            for every role.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process Section -->
+        <section class="py-24 px-8 md:px-16 bg-white overflow-hidden" id="howworks">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-20">
+                    <h2 class="text-indigo-main font-bold uppercase tracking-[0.2em] text-xs mb-4">Process</h2>
+                    <p class="serif text-4xl md:text-6xl text-gray-900 italic">Four steps to launch.</p>
+                </div>
+
+                <div class="relative grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div class="hidden md:block absolute top-[30px] left-0 w-full h-[2px] bg-indigo-soft -z-0"></div>
+
+                    <div class="relative z-10 group">
+                        <div
+                            class="w-16 h-16 bg-white border-2 border-indigo-soft text-indigo-main rounded-2xl flex items-center justify-center text-xl font-extrabold mb-8 group-hover:border-indigo-main group-hover:bg-indigo-main group-hover:text-white transition-all duration-500 shadow-sm">
+                            01</div>
+                        <h3 class="text-xl font-bold text-indigo-dark mb-3">Create your profile</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Set up your digital identity in minutes.</p>
+                    </div>
+
+                    <div class="relative z-10 group">
+                        <div
+                            class="w-16 h-16 bg-white border-2 border-indigo-soft text-indigo-main rounded-2xl flex items-center justify-center text-xl font-extrabold mb-8 group-hover:border-indigo-main group-hover:bg-indigo-main group-hover:text-white transition-all duration-500 shadow-sm">
+                            02</div>
+                        <h3 class="text-xl font-bold text-indigo-dark mb-3">Add skills & projects</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Upload your best university work and personal
+                            projects.</p>
+                    </div>
+
+                    <div class="relative z-10 group">
+                        <div
+                            class="w-16 h-16 bg-white border-2 border-indigo-soft text-indigo-main rounded-2xl flex items-center justify-center text-xl font-extrabold mb-8 group-hover:border-indigo-main group-hover:bg-indigo-main group-hover:text-white transition-all duration-500 shadow-sm">
+                            03</div>
+                        <h3 class="text-xl font-bold text-indigo-dark mb-3">Skill Roadmap</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Follow a curated path to bridge the gap.</p>
+                    </div>
+
+                    <div class="relative z-10 group">
+                        <div
+                            class="w-16 h-16 bg-indigo-main border-2 border-indigo-main text-white rounded-2xl flex items-center justify-center text-xl font-extrabold mb-8 shadow-lg shadow-indigo-main/20">
+                            04</div>
+                        <h3 class="text-xl font-bold text-indigo-dark mb-3">Apply for jobs</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Directly apply to roles seeking junior talent.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-20 text-center">
+                    <button onclick="showPage('register-page')"
+                        class="bg-indigo-main text-white px-10 py-4 rounded-full font-bold hover:bg-indigo-dark transition-all shadow-xl">Start
+                        Your Journey</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skill Roadmap Feature -->
+        <section class="py-32 px-8 md:px-16 bg-white overflow-hidden">
+            <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 items-center">
+
+                <div class="relative order-2 lg:order-1">
+                    <div
+                        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-indigo-soft rounded-full blur-[100px] opacity-50">
+                    </div>
+
+                    <div class="relative z-10 flex justify-center">
+                        <svg width="400" height="400" viewBox="0 0 400 400" fill="none"
+                            xmlns="http://www.w3.org/2000/svg" class="drop-shadow-2xl">
+                            <path d="M50 350C150 350 100 200 200 200C300 200 250 50 350 50" stroke="#3F51B5"
+                                stroke-width="8" stroke-linecap="round" stroke-dasharray="1 20" />
+
+                            <circle cx="50" cy="350" r="12" fill="#3F51B5" />
+                            <circle cx="200" cy="200" r="20" fill="white" stroke="#3F51B5" stroke-width="4" />
+                            <circle cx="350" cy="50" r="12" fill="#1A237E" />
+
+                            <rect x="230" y="180" width="100" height="40" rx="12" fill="white" filter="url(#shadow)" />
+                            <text x="245" y="205" font-family="sans-serif" font-size="12" font-weight="bold"
+                                fill="#3F51B5">NEXT LEVEL</text>
+
+                            <defs>
+                                <filter id="shadow" x="0" y="0" width="200" height="100">
+                                    <feDropShadow dx="0" dy="4" stdDeviation="10" flood-opacity="0.1" />
+                                </filter>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="order-1 lg:order-2">
+                    <div
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-soft/50 text-indigo-main text-xs font-bold uppercase tracking-widest mb-8">
+                        <span class="relative flex h-2 w-2">
+                            <span
+                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-main opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-main"></span>
+                        </span>
+                        Signature Feature
+                    </div>
+
+                    <h2 class="text-6xl md:text-7xl font-black text-indigo-dark tracking-tighter leading-none mb-8">
+                        The Skill <br> <span class="serif italic text-indigo-main font-normal">Roadmap.</span>
+                    </h2>
+
+                    <p class="text-xl text-gray-500 leading-relaxed mb-10 border-l-4 border-indigo-soft pl-8">
+                        Skill Roadmap transforms uncertainty into structure by guiding fresh graduates through clear career paths, required skills, and practical preparation for the job market.
+                    </p>
+
+                    <a href="#" onclick="showPage('login-page')" class="inline-flex items-center gap-6 group">
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-indigo-dark text-white flex items-center justify-center group-hover:bg-indigo-main transition-colors duration-300">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </div>
+                        <span class="font-bold text-indigo-dark tracking-widest uppercase text-sm">Discover your
+                            path</span>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-24 px-8 md:px-16">
+            <div
+                class="max-w-7xl mx-auto bg-indigo-soft rounded-[3rem] p-12 md:p-24 text-center border border-indigo-main relative overflow-hidden">
+                <div class="absolute -top-24 -right-24 w-64 h-64 bg-indigo-main/5 rounded-full blur-3xl"></div>
+
+                <div class="relative z-10">
+                    <h2 class="serif text-5xl md:text-7xl italic text-indigo-dark mb-8">Ready to start?</h2>
+                    <p class="text-xl text-gray-500 max-w-2xl mx-auto mb-12">Join thousands of graduates who are
+                        skipping the "entry-level" struggle.</p>
+                    <div class="flex flex-col sm:flex-row justify-center gap-6">
+                        <button onclick="showPage('register-page')"
+                            class="bg-indigo-main text-white px-12 py-5 rounded-full font-bold text-lg hover:bg-indigo-dark transition-all shadow-xl shadow-indigo-main/20">Create
+                            Free Profile</button>
+                        <button onclick="showPage('login-page')"
+                            class="bg-white text-indigo-dark border border-indigo-soft px-12 py-5 rounded-full font-bold text-lg hover:bg-indigo-soft/50 transition-all">View
+                            Job Board</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- conatct -->
+
+        <section class="py-24 px-8 md:px-16 relative overflow-hidden"
+            style="background-color: #F8F9FB; 
+                background-size: 40px 40px; 
+                background-image: linear-gradient(to right, #E8EAF6 1px, transparent 1px), linear-gradient(to bottom, #E8EAF6 1px, transparent 1px);">
+
+            <div class="max-w-6xl mx-auto relative z-10">
+                <div
+                    class="bg-white rounded-[2rem] shadow-2xl shadow-indigo-dark/5 p-12 md:p-20 border border-indigo-soft/50">
+
+                    <div class="grid lg:grid-cols-2 gap-16 items-start">
+
+                        <div>
+                            <h2 class="text-5xl font-extrabold text-indigo-dark mb-10 tracking-tight leading-tight">
+                                Let’s Work <br> Together
+                            </h2>
+
+                            <div class="space-y-4 text-indigo-dark/70 text-base font-medium">
+                                <p>500 Terry Francine St. San Francisco, CA 94158</p>
+                                <p><a href="mailto:info@migital.com"
+                                        class="hover:text-indigo-main transition">info@migital.com</a></p>
+                                <p>Tel: 123-456-7890</p>
+                            </div>
+
+                            <div class="mt-12 flex gap-6 text-xl text-indigo-dark">
+                                <a href="#" class="hover:opacity-70 transition"><i
+                                        class="fa-brands fa-linkedin-in"></i></a>
+                                <a href="#" class="hover:opacity-70 transition"><i
+                                        class="fa-brands fa-facebook-f"></i></a>
+                                <a href="#" class="hover:opacity-70 transition"><i class="fa-brands fa-twitter"></i></a>
+                            </div>
+                        </div>
+
+                        <div>
+                            <form action="#" class="space-y-10">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
+                                    <div class="group">
+                                        <label class="block text-xs font-semibold text-indigo-dark/60 mb-1">First Name
+                                            *</label>
+                                        <input type="text" required
+                                            class="w-full bg-transparent border-b border-indigo-dark/20 py-2 focus:outline-none focus:border-indigo-main transition-all">
+                                    </div>
+                                    <div class="group">
+                                        <label class="block text-xs font-semibold text-indigo-dark/60 mb-1">Last Name
+                                            *</label>
+                                        <input type="text" required
+                                            class="w-full bg-transparent border-b border-indigo-dark/20 py-2 focus:outline-none focus:border-indigo-main transition-all">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-semibold text-indigo-dark/60 mb-1">Email *</label>
+                                    <input type="email" required
+                                        class="w-full bg-transparent border-b border-indigo-dark/20 py-2 focus:outline-none focus:border-indigo-main transition-all">
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-semibold text-indigo-dark/60 mb-1 italic">Leave us
+                                        a message...</label>
+                                    <textarea rows="2"
+                                        class="w-full bg-transparent border-b border-indigo-dark/20 py-2 focus:outline-none focus:border-indigo-main transition-all resize-none"></textarea>
+                                </div>
+
+                                <div class="pt-4">
+                                    <button type="submit"
+                                        class="bg-indigo-main hover:bg-indigo-dark text-white px-14 py-4 rounded-full font-bold text-sm tracking-widest uppercase shadow-xl shadow-indigo-main/10 transition-all hover:-translate-y-1">
+                                        Submit
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-white border-t border-gray-100 pt-20 pb-10 px-8 md:px-16">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid md:grid-cols-4 gap-12 mb-20">
+                    <div class="col-span-1 md:col-span-1">
+                        <div class="text-2xl font-bold tracking-tighter text-indigo-dark mb-6">GradTrack</div>
+                        <p class="text-gray-400 text-sm leading-relaxed">Bridging the gap between university and the
+                            high-tech workforce.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-indigo-dark mb-6 uppercase text-xs tracking-widest">Graduate</h4>
+                        <ul class="space-y-4 text-sm text-gray-500 font-medium">
+                            <li><a href="#" onclick="showPage('graduate-jobs-page')"
+                                    class="hover:text-indigo-main transition">DashBoard</a></li>
+                            <li><a href="#" onclick="showPage('login-page')"
+                                    class="hover:text-indigo-main transition">Skill Roadmap</a></li>
+                            <li><a href="#" onclick="showPage('login-page')"
+                                    class="hover:text-indigo-main transition">Applications</a></li>
+                            <li><a href="#" onclick="showPage('login-page')"
+                                    class="hover:text-indigo-main transition">Carrer Guidness</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-indigo-dark mb-6 uppercase text-xs tracking-widest">Company</h4>
+                        <ul class="space-y-4 text-sm text-gray-500 font-medium">
+                            <li><a href="#" onclick="showPage('home-page')"
+                                    class="hover:text-indigo-main transition">DashBoard</a></li>
+                            <li><a href="#" class="hover:text-indigo-main transition">Post a job</a></li>
+                            <li><a href="#" class="hover:text-indigo-main transition">Applicants</a></li>
+                            <li><a href="#" class="hover:text-indigo-main transition">Talent Pool</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-indigo-dark mb-6 uppercase text-xs tracking-widest">Legal</h4>
+                        <ul class="space-y-4 text-sm text-gray-500 font-medium">
+                            <li><a href="#" class="hover:text-indigo-main transition">Privacy Policy</a></li>
+                            <li><a href="#" class="hover:text-indigo-main transition">Terms of Service</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div
+                    class="flex flex-col md:flex-row justify-between items-center border-t border-gray-50 pt-10 text-gray-400 text-xs font-semibold">
+                    <p>© 2026 MIGITAL. ALL RIGHTS RESERVED.</p>
+                    <div class="flex gap-8 mt-4 md:mt-0">
+                        <a href="#" class="hover:text-indigo-dark transition">INSTAGRAM</a>
+                        <a href="#" class="hover:text-indigo-dark transition">LINKEDIN</a>
+                        <a href="#" class="hover:text-indigo-dark transition">TWITTER</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login-page" class="page hidden">
+        <div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-50 to-white p-4">
+            <div class="bg-white rounded-3xl p-8 max-w-md w-full shadow-2xl">
+                <div class="text-center mb-8">
+                    <div
+                        class="text-2xl font-bold tracking-tighter flex items-center justify-center gap-2 text-indigo-dark mb-4">
+                        <div class="w-8 h-8 bg-indigo-main rounded-full"></div>
+                        MIGITAL
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-900">Welcome Back</h2>
+                    <p class="text-gray-500 mt-2">Sign in to your account</p>
+                </div>
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                            <input type="email" id="loginEmail" required
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-indigo-main form-input">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                            <input type="password" id="loginPassword" required
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-indigo-main form-input">
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-indigo-main text-white py-3 rounded-xl font-bold hover:bg-indigo-dark transition">Sign
+                            In</button>
+                    </div>
+                </form>
+                <div class="mt-6 text-center">
+                    <p class="text-gray-600">Don't have an account? <a href="#" onclick="showPage('register-page')"
+                            class="text-indigo-main font-semibold hover:text-indigo-dark">Sign up</a></p>
+                </div>
+                <button onclick="showPage('home-page')"
+                    class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">✕</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Page -->
+    <div id="register-page" class="page hidden">
+        <div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-50 to-white p-4">
+            <div class="bg-white rounded-3xl p-8 max-w-md w-full shadow-2xl">
+                <div class="text-center mb-8">
+                    <div
+                        class="text-2xl font-bold tracking-tighter flex items-center justify-center gap-2 text-indigo-dark mb-4">
+                        <div class="w-8 h-8 bg-indigo-main rounded-full"></div>
+                        MIGITAL
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-900">Create Account</h2>
+                    <p class="text-gray-500 mt-2">Join as a graduate or company</p>
+                </div>
+                <form id="registerForm" onsubmit="handleRegister(event)">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Account Type</label>
+                            <div class="grid grid-cols-2 gap-4">
+                                <button type="button" onclick="setUserType('graduate')"
+                                    class="py-3 rounded-xl border-2 data-[selected=true]:border-indigo-main data-[selected=true]:bg-indigo-soft font-medium"
+                                    data-selected="true" id="graduateBtn">Graduate</button>
+                                <button type="button" onclick="setUserType('company')"
+                                    class="py-3 rounded-xl border-2 data-[selected=true]:border-indigo-main data-[selected=true]:bg-indigo-soft font-medium"
+                                    data-selected="false" id="companyBtn">Company</button>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                            <input type="email" id="registerEmail" required
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-indigo-main form-input">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                            <input type="password" id="registerPassword" required
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-indigo-main form-input">
+                            <p class="text-xs text-gray-500 mt-1">Minimum 8 characters</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Confirm Password</label>
+                            <input type="password" id="registerConfirmPassword" required
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-indigo-main form-input">
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-indigo-main text-white py-3 rounded-xl font-bold hover:bg-indigo-dark transition">Create
+                            Account</button>
+                    </div>
+                </form>
+                <div class="mt-6 text-center">
+                    <p class="text-gray-600">Already have an account? <a href="#" onclick="showPage('login-page')"
+                            class="text-indigo-main font-semibold hover:text-indigo-dark">Sign in</a></p>
+                </div>
+                <button onclick="showPage('home-page')"
+                    class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">✕</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Graduate Dashboard -->
+    <div id="graduate-dashboard" class="page hidden">
+        <!-- Main Content -->
+        <div class="p-8">
+            <!-- Dashboard Header -->
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900">Welcome back, <span id="greetingName">John</span>!</h1>
+                <p class="text-gray-500">Track your progress and find opportunities</p>
+            </div>
+
+            <!-- Profile Completion -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm mb-8">
+                <h2 class="text-xl font-bold text-gray-900 mb-4">Profile Completion</h2>
+                <div class="mb-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-medium">75% Complete</span>
+                        <span class="text-sm text-gray-500">Good progress!</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 75%"></div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="flex items-center gap-2">
+                        <div
+                            class="w-4 h-4 bg-green-500 rounded-full flex items-center justify-center text-white text-xs">
+                            ✓</div>
+                        <span class="text-sm text-gray-600">Basic Info</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div
+                            class="w-4 h-4 bg-green-500 rounded-full flex items-center justify-center text-white text-xs">
+                            ✓</div>
+                        <span class="text-sm text-gray-600">Skills</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="w-4 h-4 bg-yellow-500 rounded-full"></div>
+                        <span class="text-sm text-gray-600">Projects</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="w-4 h-4 bg-gray-300 rounded-full"></div>
+                        <span class="text-sm text-gray-600">CV</span>
+                    </div>
+                </div>
+                <div class="mt-4 text-sm text-gray-500">
+                    <p>Complete your profile to increase your chances by 50%!</p>
+                </div>
+            </div>
+
+            <!-- Current Career Track -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm mb-8">
+                <h2 class="text-xl font-bold text-gray-900 mb-4">Current Career Track</h2>
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="font-bold text-gray-900">Frontend Development</h3>
+                        <p class="text-sm text-gray-500">4 skills completed, 3 in progress</p>
+                    </div>
+                    <span class="match-percentage high">65% Match</span>
+                </div>
+                <div class="mt-4">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 65%"></div>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-2">Progress: 65% • Estimated completion: 2 months</p>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="dashboard-stat-card">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500">Skills Completed</p>
+                            <p class="text-3xl font-bold text-gray-900">7</p>
+                        </div>
+                        <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600">
+                            <i class="fas fa-check-circle text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-stat-card">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500">Jobs Applied</p>
+                            <p class="text-3xl font-bold text-gray-900">12</p>
+                        </div>
+                        <div class="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center text-green-600">
+                            <i class="fas fa-briefcase text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-stat-card">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500">Interviews</p>
+                            <p class="text-3xl font-bold text-gray-900">3</p>
+                        </div>
+                        <div class="w-12 h-12 bg-purple-50 rounded-xl flex items-center justify-center text-purple-600">
+                            <i class="fas fa-comments text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                <button onclick="showDashboardPage('graduate-skill-roadmap-page')"
+                    class="bg-indigo-soft text-indigo-main p-4 rounded-xl font-medium hover:bg-indigo-200 transition flex flex-col items-center gap-2">
+                    <i class="fas fa-map text-xl"></i>
+                    <span>Skill Roadmap</span>
+                </button>
+                <button onclick="showDashboardPage('graduate-jobs-page')"
+                    class="bg-indigo-soft text-indigo-main p-4 rounded-xl font-medium hover:bg-indigo-200 transition flex flex-col items-center gap-2">
+                    <i class="fas fa-search text-xl"></i>
+                    <span>Browse Jobs</span>
+                </button>
+                <button onclick="showDashboardPage('graduate-applications-page')"
+                    class="bg-indigo-soft text-indigo-main p-4 rounded-xl font-medium hover:bg-indigo-200 transition flex flex-col items-center gap-2">
+                    <i class="fas fa-file-alt text-xl"></i>
+                    <span>Applications</span>
+                </button>
+                <button onclick="showDashboardPage('graduate-career-guidance-page')"
+                    class="bg-indigo-soft text-indigo-main p-4 rounded-xl font-medium hover:bg-indigo-200 transition flex flex-col items-center gap-2">
+                    <i class="fas fa-graduation-cap text-xl"></i>
+                    <span>Career Guidance</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Graduate Profile Page -->
+    <div id="graduate-profile-page" class="page hidden">
+        <div class="p-8">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">My Profile</h1>
+                <p class="text-gray-500">Manage your personal and professional information</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Left Column -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- Personal Information -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm">
+                        <h2 class="text-lg font-bold text-gray-900 mb-4">Personal Information</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                                <input type="text" id="fullName" value="John Doe"
+                                    class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:border-indigo-main form-input">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Field/Major</label>
+                                <input type="text" id="fieldMajor" value="Computer Science"
+                                    class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:border-indigo-main form-input">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Short Bio</label>
+                                <textarea id="shortBio" rows="3"
+                                    class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:border-indigo-main form-input">Recent Computer Science graduate passionate about web development, UX design, and creating user-friendly applications.</textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skills -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm">
+                        <h2 class="text-lg font-bold text-gray-900 mb-4">Skills</h2>
+                        <div class="flex flex-wrap gap-2 mb-4" id="skillsContainer">
+                            <span class="skill-tag">JavaScript <button onclick="removeSkill('JavaScript')"
+                                    class="ml-2 text-xs">×</button></span>
+                            <span class="skill-tag">React <button onclick="removeSkill('React')"
+                                    class="ml-2 text-xs">×</button></span>
+                            <span class="skill-tag">HTML/CSS <button onclick="removeSkill('HTML/CSS')"
+                                    class="ml-2 text-xs">×</button></span>
+                            <span class="skill-tag">Node.js <button onclick="removeSkill('Node.js')"
+                                    class="ml-2 text-xs">×</button></span>
+                            <span class="skill-tag">UI/UX Design <button onclick="removeSkill('UI/UX Design')"
+                                    class="ml-2 text-xs">×</button></span>
+                        </div>
+                        <div class="flex gap-2">
+                            <input type="text" id="newSkillInput" placeholder="Add a skill"
+                                class="flex-1 px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:border-indigo-main form-input">
+                            <button onclick="addNewSkill()"
+                                class="bg-indigo-main text-white px-4 py-2 rounded-lg font-medium hover:bg-indigo-dark transition">Add</button>
+                        </div>
+                    </div>
+
+                    <!-- Projects -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm">
+                        <h2 class="text-lg font-bold text-gray-900 mb-4">Projects</h2>
+                        <div class="space-y-4" id="projectsContainer">
+                            <div class="p-4 border border-gray-200 rounded-lg">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h3 class="font-bold text-gray-900">E-commerce Website</h3>
+                                        <p class="text-sm text-gray-600 mt-1">Full-stack e-commerce platform with React
+                                            and Node.js</p>
+                                        <a href="#"
+                                            class="text-sm text-indigo-main hover:text-indigo-dark">github.com/johndoe/ecommerce</a>
+                                    </div>
+                                    <button onclick="removeProject(0)"
+                                        class="text-gray-400 hover:text-red-500">×</button>
+                                </div>
+                            </div>
+                            <div class="p-4 border border-gray-200 rounded-lg">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h3 class="font-bold text-gray-900">Portfolio Website</h3>
+                                        <p class="text-sm text-gray-600 mt-1">Personal portfolio with animations and
+                                            responsive design</p>
+                                        <a href="#"
+                                            class="text-sm text-indigo-main hover:text-indigo-dark">johndoe-portfolio.com</a>
+                                    </div>
+                                    <button onclick="removeProject(1)"
+                                        class="text-gray-400 hover:text-red-500">×</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4 space-y-4">
+                            <input type="text" id="projectTitle" placeholder="Project Title"
+                                class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:border-indigo-main form-input">
+                            <textarea id="projectDescription" placeholder="Project Description" rows="2"
+                                class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:border-indigo-main form-input"></textarea>
+                            <input type="text" id="projectLink" placeholder="Project Link (URL)"
+                                class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:border-indigo-main form-input">
+                            <button onclick="addNewProject()"
+                                class="bg-indigo-soft text-indigo-main px-4 py-2 rounded-lg font-medium hover:bg-indigo-200 transition">Add
+                                Project</button>
+                        </div>
+                    </div>
+
+                    <!-- CV Upload -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm">
+                        <h2 class="text-lg font-bold text-gray-900 mb-4">CV/Resume</h2>
+                        <div id="cvUploadArea" class="file-upload-area"
+                            onclick="document.getElementById('cvFile').click()">
+                            <div
+                                class="w-16 h-16 bg-indigo-soft rounded-2xl flex items-center justify-center text-indigo-main text-2xl mb-4 mx-auto">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">Upload your CV</h3>
+                            <p class="text-gray-500 mb-4">Click to browse or drag & drop</p>
+                            <p class="text-sm text-gray-400">PDF format only (Max 5MB)</p>
+                        </div>
+                        <input type="file" id="cvFile" accept=".pdf" class="hidden" onchange="handleCVUpload(event)">
+                        <div id="cvPreview" class="mt-4 hidden">
+                            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                                <div class="flex items-center gap-3">
+                                    <i class="fas fa-file-pdf text-red-500 text-xl"></i>
+                                    <div>
+                                        <p class="font-medium text-gray-900" id="cvFileName">cv.pdf</p>
+                                        <p class="text-sm text-gray-500" id="cvFileSize">2.4 MB</p>
+                                    </div>
+                                </div>
+                                <button onclick="downloadCV()"
+                                    class="text-indigo-main hover:text-indigo-dark">Download</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="space-y-6">
+                    <!-- Profile Photo -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm">
+                        <h2 class="text-lg font-bold text-gray-900 mb-4">Profile Photo</h2>
+                        <div class="flex flex-col items-center">
+                            <div
+                                class="w-32 h-32 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-main text-3xl font-bold mb-4">
+                                JD</div>
+                            <button class="text-indigo-main font-medium hover:text-indigo-dark transition">
+                                <i class="fas fa-camera mr-2"></i>Upload New Photo
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Social Links -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm">
+                        <h2 class="text-lg font-bold text-gray-900 mb-4">Social Links</h2>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Portfolio Website</label>
+                                <input type="url" id="portfolioUrl" placeholder="https://yourportfolio.com"
+                                    class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:border-indigo-main form-input">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">GitHub</label>
+                                <input type="url" id="githubUrl" placeholder="https://github.com/username"
+                                    class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:border-indigo-main form-input">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">LinkedIn</label>
+                                <input type="url" id="linkedinUrl" placeholder="https://linkedin.com/in/username"
+                                    class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:border-indigo-main form-input">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm">
+                        <h2 class="text-lg font-bold text-gray-900 mb-4">Actions</h2>
+                        <div class="space-y-3">
+                            <button onclick="saveProfile()"
+                                class="w-full bg-indigo-main text-white px-4 py-3 rounded-lg font-medium hover:bg-indigo-dark transition">
+                                Save Changes
+                            </button>
+                            <button onclick="showDashboardPage('graduate-dashboard')"
+                                class="w-full bg-gray-100 text-gray-700 px-4 py-3 rounded-lg font-medium hover:bg-gray-200 transition">
+                                Back to Dashboard
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Graduate Skill Roadmap Page -->
+    <div id="graduate-skill-roadmap-page" class="page hidden">
+        <div class="p-8">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Skill Roadmap</h1>
+                <p class="text-gray-500">Choose your career path and track your skill development</p>
+            </div>
+
+            <!-- Career Path Selection -->
+            <div class="mb-8">
+                <h2 class="text-xl font-bold text-gray-900 mb-4">Select Career Path</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="career-track-card selected" onclick="selectCareerTrack('frontend')">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div
+                                class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <h3 class="font-bold text-gray-900">Frontend Development</h3>
+                        </div>
+                        <p class="text-sm text-gray-600">Build user interfaces and web applications</p>
+                        <div class="mt-3 flex items-center gap-2">
+                            <span class="text-sm text-gray-500">12 skills</span>
+                            <span class="text-sm text-green-600">• 65% match</span>
+                        </div>
+                    </div>
+                    <div class="career-track-card" onclick="selectCareerTrack('backend')">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div
+                                class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center text-green-600">
+                                <i class="fas fa-server"></i>
+                            </div>
+                            <h3 class="font-bold text-gray-900">Backend Development</h3>
+                        </div>
+                        <p class="text-sm text-gray-600">Build server-side applications and APIs</p>
+                        <div class="mt-3 flex items-center gap-2">
+                            <span class="text-sm text-gray-500">15 skills</span>
+                            <span class="text-sm text-yellow-600">• 45% match</span>
+                        </div>
+                    </div>
+                    <div class="career-track-card" onclick="selectCareerTrack('design')">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div
+                                class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center text-purple-600">
+                                <i class="fas fa-paint-brush"></i>
+                            </div>
+                            <h3 class="font-bold text-gray-900">UI/UX Design</h3>
+                        </div>
+                        <p class="text-sm text-gray-600">Design user interfaces and experiences</p>
+                        <div class="mt-3 flex items-center gap-2">
+                            <span class="text-sm text-gray-500">10 skills</span>
+                            <span class="text-sm text-blue-600">• 30% match</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Selected Career Track Skills -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-900">Frontend Development Skills</h2>
+                        <p class="text-gray-500">Track your progress and find resources</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="text-right">
+                            <p class="text-sm text-gray-500">Overall Progress</p>
+                            <p class="text-lg font-bold text-gray-900">65%</p>
+                        </div>
+                        <div class="progress-bar w-32">
+                            <div class="progress-fill" style="width: 65%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Skill 1 -->
+                    <div class="p-4 border border-gray-200 rounded-lg">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <span class="status-dot completed"></span>
+                                <h3 class="font-bold text-gray-900">HTML/CSS</h3>
+                            </div>
+                            <span class="text-sm font-medium text-green-600">Completed</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-3">Fundamentals of web markup and styling</p>
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">Semantic HTML</span>
+                            <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">CSS Grid</span>
+                            <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">Flexbox</span>
+                            <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">Responsive Design</span>
+                        </div>
+                        <div class="text-sm text-gray-500">
+                            <p class="font-medium mb-1">Recommended Resources:</p>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li><a href="#" class="text-indigo-main hover:text-indigo-dark">FreeCodeCamp -
+                                        Responsive Web Design</a></li>
+                                <li><a href="#" class="text-indigo-main hover:text-indigo-dark">CSS Tricks - Complete
+                                        Guide to Grid</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Skill 2 -->
+                    <div class="p-4 border border-gray-200 rounded-lg">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <span class="status-dot in-progress"></span>
+                                <h3 class="font-bold text-gray-900">JavaScript</h3>
+                            </div>
+                            <span class="text-sm font-medium text-yellow-600">In Progress</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-3">Programming language for interactive websites</p>
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">ES6+ Syntax</span>
+                            <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">DOM Manipulation</span>
+                            <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">Async/Await</span>
+                        </div>
+                        <div class="text-sm text-gray-500">
+                            <p class="font-medium mb-1">Recommended Resources:</p>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li><a href="#" class="text-indigo-main hover:text-indigo-dark">JavaScript.info - Modern
+                                        Tutorial</a></li>
+                                <li><a href="#" class="text-indigo-main hover:text-indigo-dark">Eloquent JavaScript
+                                        (Book)</a></li>
+                            </ul>
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-gray-200">
+                            <p class="text-sm font-medium text-gray-700">Next: Learn about Promises and Async/Await</p>
+                        </div>
+                    </div>
+
+                    <!-- Skill 3 -->
+                    <div class="p-4 border border-gray-200 rounded-lg">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <span class="status-dot missing"></span>
+                                <h3 class="font-bold text-gray-900">React</h3>
+                            </div>
+                            <span class="text-sm font-medium text-red-600">Missing</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-3">JavaScript library for building user interfaces</p>
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">Components</span>
+                            <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">Hooks</span>
+                            <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">State Management</span>
+                        </div>
+                        <div class="text-sm text-gray-500">
+                            <p class="font-medium mb-1">Recommended Resources:</p>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li><a href="#" class="text-indigo-main hover:text-indigo-dark">React Official
+                                        Documentation</a></li>
+                                <li><a href="#" class="text-indigo-main hover:text-indigo-dark">Scrimba - Learn React
+                                        for Free</a></li>
+                            </ul>
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-gray-200">
+                            <p class="text-sm font-medium text-gray-700">Prerequisite: Complete JavaScript fundamentals
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-6 border-t border-gray-200">
+                    <h3 class="font-bold text-gray-900 mb-3">Next Skill Suggestion</h3>
+                    <div class="p-4 bg-indigo-50 rounded-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h4 class="font-bold text-gray-900">React Fundamentals</h4>
+                                <p class="text-sm text-gray-600">Start learning React after completing JavaScript</p>
+                            </div>
+                            <button onclick="markSkillInProgress('React')"
+                                class="bg-indigo-main text-white px-4 py-2 rounded-lg font-medium hover:bg-indigo-dark transition">
+                                Start Learning
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Graduate Jobs Page -->
+    <div id="graduate-jobs-page" class="page hidden">
+        <div class="p-8">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Find Jobs</h1>
+                <p class="text-gray-500">Discover opportunities that match your skills</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm mb-8">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Field</label>
+                        <select id="fieldFilter"
+                            class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:border-indigo-main form-input">
+                            <option value="">All Fields</option>
+                            <option value="tech">Technology</option>
+                            <option value="design">Design</option>
+                            <option value="marketing">Marketing</option>
+                            <option value="business">Business</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Skill Match</label>
+                        <select id="skillMatchFilter"
+                            class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:border-indigo-main form-input">
+                            <option value="">Any Match</option>
+                            <option value="high">High (70%+)</option>
+                            <option value="medium">Medium (40-70%)</option>
+                            <option value="low">Low (Below 40%)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Job Type</label>
+                        <select id="jobTypeFilter"
+                            class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:border-indigo-main form-input">
+                            <option value="">All Types</option>
+                            <option value="internship">Internship</option>
+                            <option value="entry">Entry-Level</option>
+                            <option value="remote">Remote</option>
+                            <option value="hybrid">Hybrid</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Sort By</label>
+                        <select id="sortFilter"
+                            class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:border-indigo-main form-input">
+                            <option value="match">Best Match</option>
+                            <option value="recent">Most Recent</option>
+                            <option value="salary">Highest Salary</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mt-4 flex gap-4">
+                    <button onclick="applyFilters()"
+                        class="bg-indigo-main text-white px-6 py-2 rounded-lg font-medium hover:bg-indigo-dark transition">Apply
+                        Filters</button>
+                    <button onclick="resetFilters()"
+                        class="bg-gray-100 text-gray-700 px-6 py-2 rounded-lg font-medium hover:bg-gray-200 transition">Reset</button>
+                </div>
+            </div>
+
+            <!-- Job Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="jobsContainer">
+                <!-- Job cards will be dynamically added here -->
+            </div>
+        </div>
+
+        <!-- Application Modal -->
+        <div id="applicationModal"
+            class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+            <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-bold text-gray-900">Apply for <span id="modalJobTitle">Job Title</span></h2>
+                    <button onclick="closeApplicationModal()" class="text-gray-400 hover:text-gray-600">✕</button>
+                </div>
+                <div class="space-y-4">
+                    <p class="text-gray-600">Submit your application for this position</p>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Cover Letter (Optional)</label>
+                        <textarea id="coverLetter" rows="4"
+                            class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:border-indigo-main form-input"
+                            placeholder="Why are you interested in this position?"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Upload CV</label>
+                        <div id="modalCVUpload" class="file-upload-area"
+                            onclick="document.getElementById('modalCVFile').click()">
+                            <i class="fas fa-cloud-upload-alt text-2xl text-gray-400 mb-2"></i>
+                            <p class="text-gray-500">Click to upload CV</p>
+                            <p class="text-sm text-gray-400">PDF format only</p>
+                        </div>
+                        <input type="file" id="modalCVFile" accept=".pdf" class="hidden"
+                            onchange="handleModalCVUpload(event)">
+                    </div>
+                    <div class="flex gap-4 pt-4">
+                        <button onclick="submitApplication()"
+                            class="flex-1 bg-indigo-main text-white py-3 rounded-lg font-medium hover:bg-indigo-dark transition">Submit
+                            Application</button>
+                        <button onclick="closeApplicationModal()"
+                            class="flex-1 bg-gray-100 text-gray-700 py-3 rounded-lg font-medium hover:bg-gray-200 transition">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Graduate Applications Page -->
+    <div id="graduate-applications-page" class="page hidden">
+        <div class="p-8">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">My Applications</h1>
+                <p class="text-gray-500">Track all your job applications in one place</p>
+            </div>
+
+            <!-- Application Status Filter -->
+            <div class="flex gap-2 mb-8">
+                <button onclick="filterApplications('all')"
+                    class="px-4 py-2 rounded-lg font-medium data-[active=true]:bg-indigo-main data-[active=true]:text-white bg-gray-100 text-gray-700 hover:bg-gray-200 transition"
+                    data-active="true">All</button>
+                <button onclick="filterApplications('pending')"
+                    class="px-4 py-2 rounded-lg font-medium data-[active=false]:bg-gray-100 data-[active=false]:text-gray-700 hover:bg-gray-200 transition"
+                    data-active="false">Pending</button>
+                <button onclick="filterApplications('viewed')"
+                    class="px-4 py-2 rounded-lg font-medium data-[active=false]:bg-gray-100 data-[active=false]:text-gray-700 hover:bg-gray-200 transition"
+                    data-active="false">Viewed</button>
+                <button onclick="filterApplications('accepted')"
+                    class="px-4 py-2 rounded-lg font-medium data-[active=false]:bg-gray-100 data-[active=false]:text-gray-700 hover:bg-gray-200 transition"
+                    data-active="false">Accepted</button>
+                <button onclick="filterApplications('rejected')"
+                    class="px-4 py-2 rounded-lg font-medium data-[active=false]:bg-gray-100 data-[active=false]:text-gray-700 hover:bg-gray-200 transition"
+                    data-active="false">Rejected</button>
+            </div>
+
+            <!-- Applications List -->
+            <div class="space-y-4" id="applicationsContainer">
+                <!-- Applications will be dynamically added here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Graduate Career Guidance Page -->
+    <div id="graduate-career-guidance-page" class="page hidden">
+        <div class="p-8">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Career Guidance</h1>
+                <p class="text-gray-500">Resources and tips for your career journey</p>
+            </div>
+
+            <!-- Articles Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Article 1 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm cursor-pointer hover:shadow-md transition"
+                    onclick="showArticle('how-to-build-a-cv')">
+                    <div
+                        class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 text-xl mb-4">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-900 mb-3">How to Build a CV for Fresh Graduates</h3>
+                    <p class="text-gray-600 text-sm mb-4">Learn how to create a compelling CV even without extensive
+                        work experience. Focus on projects, skills, and academic achievements.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i class="fas fa-clock mr-2"></i>
+                        <span>8 min read</span>
+                    </div>
+                </div>
+
+                <!-- Article 2 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm cursor-pointer hover:shadow-md transition"
+                    onclick="showArticle('interview-basics')">
+                    <div
+                        class="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center text-green-600 text-xl mb-4">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-900 mb-3">Interview Basics: What to Expect</h3>
+                    <p class="text-gray-600 text-sm mb-4">Prepare for your first interviews with this comprehensive
+                        guide covering common questions, technical assessments, and follow-ups.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i class="fas fa-clock mr-2"></i>
+                        <span>12 min read</span>
+                    </div>
+                </div>
+
+                <!-- Article 3 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm cursor-pointer hover:shadow-md transition"
+                    onclick="showArticle('first-job-tips')">
+                    <div
+                        class="w-12 h-12 bg-purple-50 rounded-xl flex items-center justify-center text-purple-600 text-xl mb-4">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-900 mb-3">First Job Tips: Navigating the Workplace</h3>
+                    <p class="text-gray-600 text-sm mb-4">Essential advice for your first professional role, including
+                        communication, time management, and professional development.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i class="fas fa-clock mr-2"></i>
+                        <span>10 min read</span>
+                    </div>
+                </div>
+
+                <!-- Article 4 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm cursor-pointer hover:shadow-md transition"
+                    onclick="showArticle('networking-for-graduates')">
+                    <div
+                        class="w-12 h-12 bg-orange-50 rounded-xl flex items-center justify-center text-orange-600 text-xl mb-4">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-900 mb-3">Networking for New Graduates</h3>
+                    <p class="text-gray-600 text-sm mb-4">Build professional connections that can help launch your
+                        career, even without extensive experience.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i class="fas fa-clock mr-2"></i>
+                        <span>6 min read</span>
+                    </div>
+                </div>
+
+                <!-- Article 5 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm cursor-pointer hover:shadow-md transition"
+                    onclick="showArticle('negotiating-first-salary')">
+                    <div
+                        class="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center text-red-600 text-xl mb-4">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-900 mb-3">Negotiating Your First Salary</h3>
+                    <p class="text-gray-600 text-sm mb-4">Learn how to approach salary negotiations as a fresh graduate
+                        with confidence and preparation.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i class="fas fa-clock mr-2"></i>
+                        <span>9 min read</span>
+                    </div>
+                </div>
+
+                <!-- Article 6 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm cursor-pointer hover:shadow-md transition"
+                    onclick="showArticle('online-presence')">
+                    <div
+                        class="w-12 h-12 bg-indigo-50 rounded-xl flex items-center justify-center text-indigo-600 text-xl mb-4">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-900 mb-3">Building a Professional Online Presence</h3>
+                    <p class="text-gray-600 text-sm mb-4">Create a strong digital footprint that showcases your skills
+                        and attracts potential employers.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i class="fas fa-clock mr-2"></i>
+                        <span>7 min read</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Company Dashboard -->
+    <div id="company-dashboard-page" class="page hidden">
+        <div class="p-8">
+            <!-- Dashboard Header -->
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900">Welcome back, <span
+                        id="companyGreetingName">TechCorp</span>!</h1>
+                <p class="text-gray-500">Manage your recruitment and find fresh talent</p>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="dashboard-stat-card">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500">Active Jobs</p>
+                            <p class="text-3xl font-bold text-gray-900">5</p>
+                        </div>
+                        <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600">
+                            <i class="fas fa-briefcase text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-stat-card">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500">Total Applicants</p>
+                            <p class="text-3xl font-bold text-gray-900">42</p>
+                        </div>
+                        <div class="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center text-green-600">
+                            <i class="fas fa-users text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-stat-card">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500">Shortlisted</p>
+                            <p class="text-3xl font-bold text-gray-900">8</p>
+                        </div>
+                        <div class="w-12 h-12 bg-purple-50 rounded-xl flex items-center justify-center text-purple-600">
+                            <i class="fas fa-check-circle text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-stat-card">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500">Accepted</p>
+                            <p class="text-3xl font-bold text-gray-900">3</p>
+                        </div>
+                        <div class="w-12 h-12 bg-indigo-50 rounded-xl flex items-center justify-center text-indigo-600">
+                            <i class="fas fa-handshake text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Insights and Tips -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm mb-8">
+                <h2 class="text-xl font-bold text-gray-900 mb-4">Insights & Tips</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="p-4 bg-blue-50 rounded-lg">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-900 mb-1">Improve Job Posts</h3>
+                                <p class="text-sm text-gray-600">Add specific skill requirements to attract better
+                                    matches.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-green-50 rounded-lg">
+                        <div class="flex items-start gap-3">
+                            <div
+                                class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center text-green-600">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-900 mb-1">Skill Matching</h3>
+                                <p class="text-sm text-gray-600">75% of applicants have frontend development skills.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <button onclick="showCompanyPage('company-profile-page')"
+                    class="bg-indigo-soft text-indigo-main p-4 rounded-xl font-medium hover:bg-indigo-200 transition flex flex-col items-center gap-2">
+                    <i class="fas fa-building text-xl"></i>
+                    <span>Company Profile</span>
+                </button>
+                <button onclick="showCompanyPage('company-post-job-page')"
+                    class="bg-indigo-soft text-indigo-main p-4 rounded-xl font-medium hover:bg-indigo-200 transition flex flex-col items-center gap-2">
+                    <i class="fas fa-plus-circle text-xl"></i>
+                    <span>Post New Job</span>
+                </button>
+                <button onclick="showCompanyPage('company-applicants-page')"
+                    class="bg-indigo-soft text-indigo-main p-4 rounded-xl font-medium hover:bg-indigo-200 transition flex flex-col items-center gap-2">
+                    <i class="fas fa-user-friends text-xl"></i>
+                    <span>View Applicants</span>
+                </button>
+                <button onclick="showCompanyPage('company-talent-pool-page')"
+                    class="bg-indigo-soft text-indigo-main p-4 rounded-xl font-medium hover:bg-indigo-200 transition flex flex-col items-center gap-2">
+                    <i class="fas fa-database text-xl"></i>
+                    <span>Talent Pool</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Company Profile Page -->
+    <div id="company-profile-page" class="page hidden">
+        <div class="p-8">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Company Profile</h1>
+                <p class="text-gray-500">Manage your company information visible to graduates</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Left Column -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- Company Information -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm">
+                        <h2 class="text-lg font-bold text-gray-900 mb-4">Company Information</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Company Name</label>
+                                <input type="text" id="companyName" value="TechCorp Inc."
+                                    class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:border-indigo-main form-input">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Industry / Field</label>
+                                <select id="companyIndustry"
+                                    class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:border-indigo-main form-input">
+                                    <option>Technology</option>
+                                    <option>Finance</option>
+                                    <option>Healthcare</option>
+                                    <option>Education</option>
+                                    <option>E-commerce</option>
+                                    <option>Consulting</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Company Size</label>
+                                <select id="companySize"
+                                    class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:border-indigo-main form-input">
+                                    <option>1-10 employees</option>
+                                    <option>11-50 employees</option>
+                                    <option>51-200 employees</option>
+                                    <option>201-500 employees</option>
+                                    <option>500+ employees</option>
+                                </select>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Location</label>
+                                <input type="text" id="companyLocation" value="San Francisco, CA"
+                                    class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:border-indigo-main form-input">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Short Company Bio</label>
+                                <textarea id="companyBio" rows="4"
+                                    class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:border-indigo-main form-input">We're a fast-growing tech company specializing in innovative solutions for modern businesses. We believe in nurturing fresh talent and providing opportunities for recent graduates to grow and excel in their careers.</textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Information -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm">
+                        <h2 class="text-lg font-bold text-gray-900 mb-4">Contact Information</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Website</label>
+                                <input type="url" id="companyWebsite" value="https://techcorp.example.com"
+                                    class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:border-indigo-main form-input">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">LinkedIn Page</label>
+                                <input type="url" id="companyLinkedIn" value="https://linkedin.com/company/techcorp"
+                                    class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:border-indigo-main form-input">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="space-y-6">
+                    <!-- Company Logo -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm">
+                        <h2 class="text-lg font-bold text-gray-900 mb-4">Company Logo</h2>
+                        <div class="flex flex-col items-center">
+                            <div
+                                class="w-32 h-32 bg-indigo-100 rounded-2xl flex items-center justify-center text-indigo-main text-3xl font-bold mb-4">
+                                TC</div>
+                            <button class="text-indigo-main font-medium hover:text-indigo-dark transition">
+                                <i class="fas fa-upload mr-2"></i>Upload New Logo
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Verification Badge -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm">
+                        <h2 class="text-lg font-bold text-gray-900 mb-4">Verification Status</h2>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div
+                                class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center text-green-600">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-900">Verified Company</h3>
+                                <p class="text-sm text-gray-500">Your company is verified</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-900">Fresh Graduate Friendly</h3>
+                                <p class="text-sm text-gray-500">Badge visible to graduates</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm">
+                        <h2 class="text-lg font-bold text-gray-900 mb-4">Actions</h2>
+                        <div class="space-y-3">
+                            <button onclick="saveCompanyProfile()"
+                                class="w-full bg-indigo-main text-white px-4 py-3 rounded-lg font-medium hover:bg-indigo-dark transition">
+                                Save Changes
+                            </button>
+                            <button onclick="showCompanyPage('company-dashboard-page')"
+                                class="w-full bg-gray-100 text-gray-700 px-4 py-3 rounded-lg font-medium hover:bg-gray-200 transition">
+                                Back to Dashboard
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Company Post Job Page -->
+    <div id="company-post-job-page" class="page hidden">
+        <div class="p-8">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Post a New Job</h1>
+                <p class="text-gray-500">Create job posting to attract fresh talent</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-8 shadow-sm">
+                <form id="postJobForm" onsubmit="postJob(event)">
+                    <div class="space-y-6">
+                        <!-- Basic Information -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Job Title *</label>
+                                <input type="text" id="jobTitle" required
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:border-indigo-main form-input"
+                                    placeholder="e.g., Junior Frontend Developer">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Career Field *</label>
+                                <select id="jobField" required
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:border-indigo-main form-input">
+                                    <option value="">Select field</option>
+                                    <option value="frontend">Frontend Development</option>
+                                    <option value="backend">Backend Development</option>
+                                    <option value="design">UI/UX Design</option>
+                                    <option value="marketing">Digital Marketing</option>
+                                    <option value="data">Data Analysis</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Job Type *</label>
+                                <select id="jobType" required
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:border-indigo-main form-input">
+                                    <option value="">Select type</option>
+                                    <option value="internship">Internship</option>
+                                    <option value="entry">Entry-Level</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Work Type *</label>
+                                <select id="workType" required
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:border-indigo-main form-input">
+                                    <option value="">Select work type</option>
+                                    <option value="onsite">On-site</option>
+                                    <option value="remote">Remote</option>
+                                    <option value="hybrid">Hybrid</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Required Skills -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Required Skills (Add with
+                                comma)</label>
+                            <input type="text" id="jobSkills"
+                                class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:border-indigo-main form-input"
+                                placeholder="e.g., JavaScript, React, HTML/CSS, Communication">
+                            <div class="flex flex-wrap gap-2 mt-3" id="skillsPreview"></div>
+                        </div>
+
+                        <!-- Job Description -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Job Description *</label>
+                            <textarea id="jobDescription" rows="6" required
+                                class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:border-indigo-main form-input"
+                                placeholder="Describe the role, responsibilities, and what makes your company a great place to work..."></textarea>
+                        </div>
+
+                        <!-- Fresh Graduate Friendly -->
+                        <div class="flex items-center">
+                            <input type="checkbox" id="freshGraduateFriendly" checked
+                                class="rounded border-gray-300 text-indigo-main focus:ring-indigo-main">
+                            <label for="freshGraduateFriendly" class="ml-2 text-sm text-gray-600">
+                                This position is suitable for fresh graduates
+                            </label>
+                        </div>
+
+                        <!-- Submit -->
+                        <div class="flex gap-4 pt-6 border-t border-gray-200">
+                            <button type="submit"
+                                class="bg-indigo-main text-white px-8 py-3 rounded-lg font-bold hover:bg-indigo-dark transition">
+                                Post Job
+                            </button>
+                            <button type="button" onclick="showCompanyPage('company-dashboard-page')"
+                                class="bg-gray-100 text-gray-700 px-8 py-3 rounded-lg font-bold hover:bg-gray-200 transition">
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Company Applicants Page -->
+    <div id="company-applicants-page" class="page hidden">
+        <div class="p-8">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Applicants</h1>
+                <p class="text-gray-500">Review and manage applicants for your job postings</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm mb-8">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Skill Match</label>
+                        <select id="applicantSkillMatch"
+                            class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:border-indigo-main form-input">
+                            <option value="">Any Match</option>
+                            <option value="high">High (70%+)</option>
+                            <option value="medium">Medium (40-70%)</option>
+                            <option value="low">Low (Below 40%)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Career Field</label>
+                        <select id="applicantField"
+                            class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:border-indigo-main form-input">
+                            <option value="">All Fields</option>
+                            <option value="frontend">Frontend</option>
+                            <option value="backend">Backend</option>
+                            <option value="design">Design</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Profile Completion</label>
+                        <select id="applicantCompletion"
+                            class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:border-indigo-main form-input">
+                            <option value="">Any</option>
+                            <option value="high">High (80%+)</option>
+                            <option value="medium">Medium (50-80%)</option>
+                            <option value="low">Low (Below 50%)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Status</label>
+                        <select id="applicantStatus"
+                            class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:border-indigo-main form-input">
+                            <option value="">All Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="shortlisted">Shortlisted</option>
+                            <option value="rejected">Rejected</option>
+                            <option value="accepted">Accepted</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mt-4 flex gap-4">
+                    <button onclick="filterApplicants()"
+                        class="bg-indigo-main text-white px-6 py-2 rounded-lg font-medium hover:bg-indigo-dark transition">Apply
+                        Filters</button>
+                    <button onclick="resetApplicantFilters()"
+                        class="bg-gray-100 text-gray-700 px-6 py-2 rounded-lg font-medium hover:bg-gray-200 transition">Reset</button>
+                </div>
+            </div>
+
+            <!-- Applicants List -->
+            <div class="space-y-4" id="applicantsList">
+                <!-- Applicants will be dynamically added here -->
+            </div>
+        </div>
+
+        <!-- Applicant Details Modal -->
+        <div id="applicantDetailsModal"
+            class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+            <div class="bg-white rounded-2xl p-8 max-w-4xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-bold text-gray-900">Applicant Profile</h2>
+                    <button onclick="closeApplicantModal()" class="text-gray-400 hover:text-gray-600">✕</button>
+                </div>
+                <div class="space-y-6">
+                    <!-- Applicant Info -->
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-main text-xl font-bold">
+                                JD</div>
+                            <div>
+                                <h3 class="font-bold text-gray-900 text-lg" id="modalApplicantName">John Doe</h3>
+                                <p class="text-gray-600" id="modalApplicantTrack">Frontend Development Track</p>
+                                <div class="flex items-center gap-2 mt-2">
+                                    <span class="match-percentage high" id="modalApplicantMatch">85% Match</span>
+                                    <span class="text-sm text-gray-500">• 5 projects</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="shortlistApplicant()"
+                                class="bg-indigo-main text-white px-4 py-2 rounded-lg font-medium hover:bg-indigo-dark transition">Shortlist</button>
+                            <button onclick="acceptApplicant()"
+                                class="bg-green-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-green-700 transition">Accept</button>
+                            <button onclick="rejectApplicant()"
+                                class="bg-red-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-red-700 transition">Reject</button>
+                        </div>
+                    </div>
+
+                    <!-- Skills Checklist -->
+                    <div>
+                        <h3 class="font-bold text-gray-900 mb-3">Skills Checklist</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-3" id="modalSkillsChecklist"></div>
+                    </div>
+
+                    <!-- Projects -->
+                    <div>
+                        <h3 class="font-bold text-gray-900 mb-3">Projects</h3>
+                        <div class="space-y-3" id="modalProjectsList"></div>
+                    </div>
+
+                    <!-- CV Download -->
+                    <div>
+                        <h3 class="font-bold text-gray-900 mb-3">CV/Resume</h3>
+                        <button onclick="downloadApplicantCV()"
+                            class="flex items-center gap-2 text-indigo-main hover:text-indigo-dark">
+                            <i class="fas fa-download"></i>
+                            <span>Download CV (PDF, 2.4 MB)</span>
+                        </button>
+                    </div>
+
+                    <!-- Roadmap Progress -->
+                    <div>
+                        <h3 class="font-bold text-gray-900 mb-3">Roadmap Progress</h3>
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-600">Frontend Development</span>
+                                <span class="text-sm font-medium">65%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Company Talent Pool Page -->
+    <div id="company-talent-pool-page" class="page hidden">
+        <div class="p-8">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Talent Pool</h1>
+                <p class="text-gray-500">Manage saved candidates and previous applicants</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex gap-2 mb-8">
+                <button onclick="showTalentPoolTab('saved')"
+                    class="px-4 py-2 rounded-lg font-medium data-[active=true]:bg-indigo-main data-[active=true]:text-white bg-gray-100 text-gray-700 hover:bg-gray-200 transition"
+                    data-active="true">Saved Candidates</button>
+                <button onclick="showTalentPoolTab('previous')"
+                    class="px-4 py-2 rounded-lg font-medium data-[active=false]:bg-gray-100 data-[active=false]:text-gray-700 hover:bg-gray-200 transition"
+                    data-active="false">Previous Applicants</button>
+                <button onclick="showTalentPoolTab('suitable')"
+                    class="px-4 py-2 rounded-lg font-medium data-[active=false]:bg-gray-100 data-[active=false]:text-gray-700 hover:bg-gray-200 transition"
+                    data-active="false">Suitable for Future Roles</button>
+            </div>
+
+            <!-- Talent Pool Content -->
+            <div id="talentPoolContent">
+                <!-- Saved Candidates -->
+                <div id="savedCandidatesTab" class="space-y-4">
+                    <div class="talent-pool-card">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-main font-bold">
+                                    JD</div>
+                                <div>
+                                    <h3 class="font-bold text-gray-900">John Doe</h3>
+                                    <p class="text-sm text-gray-500">Frontend Developer • 85% match</p>
+                                </div>
+                            </div>
+                            <button onclick="viewApplicantDetails('john-doe')"
+                                class="text-indigo-main hover:text-indigo-dark">View Profile</button>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">HTML/CSS</span>
+                            <span class="skill-tag">UI/UX</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span>Saved: 2 weeks ago</span>
+                            <span>5 projects</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Back to Top Button -->
+    <button id="backToTop"
+        class="fixed bottom-8 right-8 bg-indigo-main text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:bg-indigo-dark transition-all opacity-0 pointer-events-none z-40">
+        <i class="fas fa-arrow-up text-xl"></i>
+    </button>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
